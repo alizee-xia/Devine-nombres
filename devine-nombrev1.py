@@ -5,21 +5,27 @@ from dotenv import load_dotenv
 env_path = os.path.join("..", ".env")
 load_dotenv(dotenv_path=env_path)
 
-# url = 'https://eth-sepolia.g.alchemy.com/v2/alch_pKXyx2JLOkRr-lDH6CmQZ'
-url = 'https://eth-sepolia.g.alchemy.com/v2/alch_McCWKwz3sod-bJDOc0dui'
+#A
+#url = 'https://eth-sepolia.g.alchemy.com/v2/alch_McCWKwz3sod-bJDOc0dui'
+
+#R
+url = 'https://eth-sepolia.g.alchemy.com/v2/alch_pKXyx2JLOkRr-lDH6CmQZ'
 
 w3 = Web3(Web3.HTTPProvider(url))
 
 print(w3.is_connected())
 
 #A
-joueurA = "0x804f8e8aE99D4a160dcdB8933E969d7BeebbAa10"
+#joueurA = "0x804f8e8aE99D4a160dcdB8933E969d7BeebbAa10"
 
 #R
-#joueurA = "0xB47811f71E4BcA51A140d439718fEDcaE9d437B7"
+joueurA = "0xB47811f71E4BcA51A140d439718fEDcaE9d437B7"
 
-# adresse_contrat = "0x40B2E6C814321C360866eCD5741A3b017B331bfE"
-adresse_contrat = "0x4038a2561b4F46367BEA0E0DdB597635CaE57f31"
+#A
+#adresse_contrat = "0x4038a2561b4F46367BEA0E0DdB597635CaE57f31"
+
+#R
+adresse_contrat = "0x40B2E6C814321C360866eCD5741A3b017B331bfE"
 
 contract_abi = [
     {
@@ -31,6 +37,16 @@ contract_abi = [
         'outputs': [
             {'name': '', 'type': 'uint8'}
         ],
+        'stateMutability': 'nonpayable'
+    },
+    {
+        'name': 'resetJeu',
+        'type': 'function',
+        'inputs': [
+            {'name': '_nombreSecret', 'type': 'uint256'},
+            {'name': '_tentativesMax', 'type': 'uint256'}
+        ],
+        'outputs': [],
         'stateMutability': 'nonpayable'
     },
     {
