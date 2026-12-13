@@ -17,9 +17,9 @@ print(w3.is_connected())
 
 #A
 #adresse_contrat = ""
-
+#0.001eth = 1000000000000000 wei
 #R
-adresse_contrat = "0xF66784F22843180d8a8983c82A74d565D34401ef"
+adresse_contrat = "0xde31b953cb52560E3DC2c4E1536D3Dfc74e6A353"
 
 contract_abi = [
     {
@@ -64,13 +64,6 @@ contract_abi = [
         'stateMutability': 'payable'
     },
     {
-        'name': 'transferMise',
-        'type': 'function',
-        'inputs': [],
-        'outputs': [],
-        'stateMutability': 'nonpayable'
-    },
-    {
         'name': 'transferGains',
         'type': 'function',
         'inputs': [],
@@ -83,15 +76,6 @@ contract_abi = [
         'inputs': [],
         'outputs': [
             {'name': '', 'type': 'uint256'}
-        ],
-        'stateMutability': 'view'
-    },
-    {
-        'name': 'paiementEffectue',
-        'type': 'function',
-        'inputs': [],
-        'outputs': [
-            {'name': '', 'type': 'bool'}
         ],
         'stateMutability': 'view'
     },
@@ -210,67 +194,8 @@ while tentatives_restantes > 0 and not termine:
 print("\n=== FIN DU JEU ===")
 
 if victoireJoueurB:
-    while True:
-        print("Félicitations ! Le joueur B a gagné !")
-        print("\n=== TRANSFERT DES MISES ===")
-        tx = contrat.functions.transferMise().build_transaction({
-            'chainId': w3.eth.chain_id,
-            'gas': 500000,
-            'nonce': w3.eth.get_transaction_count(joueurB),
-            'maxPriorityFeePerGas': w3.to_wei('10', 'gwei'),
-            'maxFeePerGas': w3.to_wei('30', 'gwei')
-        })
-
-        stx = w3.eth.account.sign_transaction(tx, key)
-        htx = w3.eth.send_raw_transaction(stx.raw_transaction)
-
-        receipt = w3.eth.wait_for_transaction_receipt(htx)
-
-        if receipt.status != 1:
-            print("Transaction échouée.")
-            reessayez = ""
-            while reessayez.lower() not in ['oui', 'o', 'non', 'n']:
-                print("Voulez-vous réessayer ? (o/n)")
-                reessayez = input()
-            if reessayez.lower() in ['non', 'n']:
-                print("Transfert des mises annulé.")
-                break
-            if reessayez.lower() in ['oui', 'o']:
-                print("Réessai de la transaction.")
-                continue
-        else:
-            print("Mises transférées avec succès.")
-            break
+    print("Félicitations ! Le joueur B a gagné !")        
 else:
     print("Le joueur B a perdu !")
-    while True:
-        print("\n=== TRANSFERT DES MISES ===")
-        tx = contrat.functions.transferMise().build_transaction({
-            'chainId': w3.eth.chain_id,
-            'gas': 500000,
-            'nonce': w3.eth.get_transaction_count(joueurB),
-            'maxPriorityFeePerGas': w3.to_wei('10', 'gwei'),
-        'maxFeePerGas': w3.to_wei('30', 'gwei')
-        })
-
-        stx = w3.eth.account.sign_transaction(tx, key)
-        htx = w3.eth.send_raw_transaction(stx.raw_transaction)
-
-        receipt = w3.eth.wait_for_transaction_receipt(htx)
-        if receipt.status != 1:
-            print("Transaction échouée.")
-            reessayez = ""
-            while reessayez.lower() not in ['oui', 'o', 'non', 'n']:
-                print("Voulez-vous réessayer ? (o/n)")
-                reessayez = input()
-            if reessayez.lower() in ['non', 'n']:
-                print("Transfert des mises annulé.")
-                break
-            if reessayez.lower() in ['oui', 'o']:
-                print("Réessai de la transaction.")
-                continue
-        else:
-            print("Mises transférées avec succès.")
-            break
 
 print("Nombre de tentatives :", tentatives_utilisees)

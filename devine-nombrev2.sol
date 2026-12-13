@@ -19,8 +19,6 @@ contract DevineNombre {
 
     mapping(address => uint) private gains;
 
-    bool public paiementEffectue;
-
     enum Resultat {
         Plus,
         Moins,
@@ -50,7 +48,6 @@ contract DevineNombre {
         miseJoueurA = msg.value;
         jeuTermine = false;
         victoire = false;
-        paiementEffectue = false;
     }
 
     function deviner(uint _proposition)
@@ -80,6 +77,7 @@ contract DevineNombre {
             resultat = Resultat.Exact;
             victoire = true;
             jeuTermine = true;
+            gains[joueurB] += miseJoueurA + miseJoueurB;
         }
 
         emit Proposition(
@@ -91,6 +89,7 @@ contract DevineNombre {
 
         if (nbTentativesRestantes == 0 && !victoire) {
             jeuTermine = true;
+            gains[joueurA] += miseJoueurA + miseJoueurB;
         }
 
         return resultat;
@@ -133,7 +132,6 @@ contract DevineNombre {
         jeuTermine = false;
         victoire = false;
         joueurB = address(0);
-        paiementEffectue = false;
     }
 
     function miser() public payable {
@@ -146,19 +144,6 @@ contract DevineNombre {
         require(msg.value > 0, "Mise invalide");
 
         miseJoueurB = msg.value;
-    }
-
-    function transferMise() public {
-        require(jeuTermine, "Le jeu n'est pas termine");
-        require(!paiementEffectue, "Paiement deja effectue");
-
-        if (victoire) {
-            gains[joueurB] += miseJoueurA + miseJoueurB;
-        } else {
-            gains[joueurA] += miseJoueurA + miseJoueurB;
-        }
-
-        paiementEffectue = true;
     }
 
     function transferGains() public {

@@ -27,7 +27,7 @@ joueurA = "0xB47811f71E4BcA51A140d439718fEDcaE9d437B7"
 #adresse_contrat = ""
 
 #R
-adresse_contrat = "0xF66784F22843180d8a8983c82A74d565D34401ef"
+adresse_contrat = "0xde31b953cb52560E3DC2c4E1536D3Dfc74e6A353"
 
 contract_abi = [
     {
@@ -72,13 +72,6 @@ contract_abi = [
         'stateMutability': 'payable'
     },
     {
-        'name': 'transferMise',
-        'type': 'function',
-        'inputs': [],
-        'outputs': [],
-        'stateMutability': 'nonpayable'
-    },
-    {
         'name': 'transferGains',
         'type': 'function',
         'inputs': [],
@@ -91,15 +84,6 @@ contract_abi = [
         'inputs': [],
         'outputs': [
             {'name': '', 'type': 'uint256'}
-        ],
-        'stateMutability': 'view'
-    },
-    {
-        'name': 'paiementEffectue',
-        'type': 'function',
-        'inputs': [],
-        'outputs': [
-            {'name': '', 'type': 'bool'}
         ],
         'stateMutability': 'view'
     },
