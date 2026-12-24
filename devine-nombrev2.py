@@ -6,20 +6,20 @@ env_path = os.path.join("..", ".env")
 load_dotenv(dotenv_path=env_path)
 
 #A
-#url = 'https://eth-sepolia.g.alchemy.com/v2/alch_McCWKwz3sod-bJDOc0dui'
+url = 'https://eth-sepolia.g.alchemy.com/v2/alch_McCWKwz3sod-bJDOc0dui'
 
 #R
-url = 'https://eth-sepolia.g.alchemy.com/v2/alch_pKXyx2JLOkRr-lDH6CmQZ'
+#url = 'https://eth-sepolia.g.alchemy.com/v2/alch_pKXyx2JLOkRr-lDH6CmQZ'
 
 w3 = Web3(Web3.HTTPProvider(url))
 
 print(w3.is_connected())
 
 #A
-#adresse_contrat = ""
+adresse_contrat = "0x6c54AbBC4E909Ac2BCf2740D1A2385ad626086fF"
 #0.001eth = 1000000000000000 wei
 #R
-adresse_contrat = "0xde31b953cb52560E3DC2c4E1536D3Dfc74e6A353"
+#adresse_contrat = "0xde31b953cb52560E3DC2c4E1536D3Dfc74e6A353"
 
 contract_abi = [
     {
@@ -95,10 +95,10 @@ contract_abi = [
 contrat = w3.eth.contract(address=adresse_contrat, abi=contract_abi)
 
 #A
-#joueurB = "0x804f8e8aE99D4a160dcdB8933E969d7BeebbAa10"
+joueurB = "0x804f8e8aE99D4a160dcdB8933E969d7BeebbAa10"
 
 #R
-joueurB = "0xB47811f71E4BcA51A140d439718fEDcaE9d437B7"
+#joueurB = "0xB47811f71E4BcA51A140d439718fEDcaE9d437B7"
 
 key = os.getenv("PRIVATE_KEY")
 
